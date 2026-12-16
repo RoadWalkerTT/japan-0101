@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>福岡元旦便覧 · 香港直飛日本 2027</title>
+  <meta name="description" content="2027年元旦前後，福岡商場、神社、車站食肆幾點開。同時列齊香港直飛日本城市：東京、大阪、名古屋、札幌、沖繩、仙台、廣島、高松、小松，以及石垣、宮古季節線。">
+  <meta name="theme-color" content="#16120e">
+  <meta property="og:title" content="福岡元旦便覧 · 香港直飛日本 2027">
+  <meta property="og:description" content="太宰府通宵開、百貨店元旦休、Canal City 照開。香港直飛得到的日本城市，一頁睇完。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%2316110e' width='32' height='32'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' fill='%23e8c98a' font-family='serif'%3E元%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#board">跳去開門表</a>
+  <header class="top">
+    <a class="brand" href="#top">
+      <span class="brand-mark">元</span>
+      <span>
+        <strong>元旦便覧</strong>
+        <small>福岡 · 香港直飛</small>
+      </span>
+    </a>
+    <nav class="top-nav" aria-label="頁面">
+      <a href="#board">開門表</a>
+      <a href="#fukuoka">福岡</a>
+      <a href="#plan">點行</a>
+      <a href="#cities">全部城市</a>
+      <a href="#sources">來源</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">令和九年 · 2027年1月1日 · 星期五 · 祝日</p>
+        <h1>福岡元旦，<br>邊度仲開。</h1>
+        <p class="lede">大晦日到初四。百貨店元旦閂門，太宰府通宵開，博多站有麵食。下面按日子轉，香港而家直飛得到的日本城市一併列埋。</p>
+        <div class="count" id="count" aria-live="polite"></div>
+      </div>
+      <aside class="hero-board" aria-label="元旦福岡三件事">
+        <p class="board-kicker">1月1日 · 福岡</p>
+        <ul>
+          <li><span class="pill open">開</span><span>太宰府天滿宮 24 小時。筥崎宮由零時開到初二晚上。</span></li>
+          <li><span class="pill open">開</span><span>Canal City 商店 10:00–21:00。啦啦寶都 10:00–19:00。博多站デイトス有拉麵。</span></li>
+          <li><span class="pill shut">休</span><span>博多阪急、岩田屋、福岡三越、AMU 1–8 樓、天神地下街。</span></li>
+        </ul>
+        <p class="board-foot">飛行約 3 小時 10 分。機場坐地鐵去博多站，大約 5 分鐘。</p>
+      </aside>
+    </section>
+
+    <div class="dock" id="dock">
+      <div class="dock-row">
+        <p class="dock-label" id="dock-label">睇緊</p>
+        <div class="days" id="days" role="tablist" aria-label="選擇日期"></div>
+      </div>
+    </div>
+
+    <section id="board" class="section">
+      <div class="section-head">
+        <h2>呢日福岡邊度開</h2>
+        <p>揀上面的日子。綠色開、朱色休、米色係未有官方鐘點。</p>
+      </div>
+      <div class="filters">
+        <label class="search">
+          <span class="visually-hidden">搜尋地方</span>
+          <input id="q" type="search" placeholder="搜尋神社、商場、車站" autocomplete="off">
+        </label>
+        <div class="chips" id="kinds" role="group" aria-label="種類"></div>
+      </div>
+      <div id="venue-list" class="venue-list"></div>
+      <div class="table-wrap" id="table-wrap"></div>
+    </section>
+
+    <section id="fukuoka" class="section section-ink">
+      <div class="section-head light">
+        <h2>福岡，元旦可以點過</h2>
+        <p>機場喺市區。國際線到埗，地鐵機場線直入博多，再轉天神。冷，日間大約 10°C，早晚接近 3°C，要外套。</p>
+      </div>
+      <div class="split">
+        <article>
+          <h3>初詣</h3>
+          <p>太宰府天滿宮係全國天滿宮總本宮。2026年12月1日公布：12月31日 6:30 開門，1月1日至3日 24 小時，1月4日 21:00 閉門。開門期間可以請御守、祈願、御朱印。御本殿正面參拜已於 2026年9月19日恢復。</p>
+          <p>駕車有令和九年交通規制。坐西鐵由天神去太宰府，三が日會逼。想避開人潮，用通宵時段，凌晨三點後通常鬆好多。</p>
+          <p>筥崎宮係日本三大八幡之一，地鐵箱崎宮前站。1月1日 0:00 開到 1月2日 21:00，1月3日 6:00–21:00。1月3日有玉取祭（玉せせり），人群搶木球，擠迫，唔好帶細路衝入去。</p>
+        </article>
+        <article>
+          <h3>買嘢同食飯</h3>
+          <p>博多阪急、岩田屋、福岡三越：12月31日收到 18:00，元旦全休，1月2日 10:00–18:00 再開，1月3日回復平常。博多阪急平常係 10:00–20:00。福袋排 1月2日朝早。</p>
+          <p>元旦想行商場，去 Canal City 博多，或者香椎的啦啦寶都福岡。博多站入面，みやげもん市場同麵街道元旦都有開，由機場出閘可以即刻食。</p>
+          <p>中洲唐吉訶德係通宵店。中洲屋台元旦多數休息，唔好當有檔。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="plan" class="section">
+      <div class="section-head">
+        <h2>三條福岡走法</h2>
+        <p>按你元旦想做嘅事先揀，唔使一日跑完。</p>
+      </div>
+      <div class="plans" id="plans"></div>
+    </section>
+
+    <section id="cities" class="section">
+      <div class="section-head">
+        <h2>香港直飛的日本城市</h2>
+        <p>2026–27 年冬仍然賣票，或者已公布季節復飛。班次會改，訂之前對返航空公司。</p>
+      </div>
+      <div class="chips" id="city-filters" role="group" aria-label="篩選城市"></div>
+      <div id="city-list" class="city-list"></div>
+      <aside class="ended">
+        <h3>而家冇香港直飛</h3>
+        <p>鹿兒島、熊本、長崎、靜岡都曾經有香港直飛。2026–27 年冬沒有在飛。去呢幾個地方要轉機，唔好當元旦有直航班。</p>
+      </aside>
+    </section>
+
+    <section id="sources" class="section section-sources">
+      <div class="section-head">
+        <h2>點核對</h2>
+        <p>頁面整理日：2026年12月17日。鐘點以各館公告為準，出門當日再撳一次連結。</p>
+      </div>
+      <ul id="source-list" class="sources"></ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>元旦便覧 · 俾香港飛福岡、同埋飛其他直航城市的人。</p>
+    <p>神社賽錢準備現金。IC 卡、回鄉證同護照分開放。</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
