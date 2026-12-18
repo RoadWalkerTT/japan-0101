@@ -320,7 +320,7 @@ const PLANS = [
     day: "1月1日",
     title: "想參拜",
     steps: [
-      "凌晨或清晨去太宰府。西鐵由天神出發，通宵時段人少過朝早十點。",
+      "想凌晨去太宰府，可搭西鐵除夕通宵車。由西鐵福岡（天神）出發，部分班次要喺西鐵二日市轉車。",
       "唔想出市區，就去筥崎宮。地鐵箱崎宮前，由零時開到初二晚上。",
       "博多站內櫛田神社最近，但 2027 鐘點未公布，當後備。"
     ]
@@ -358,10 +358,10 @@ const CITIES = [
     shop: "Canal City、啦啦寶都開。三間百貨店休。",
     hatsuuri: "博多阪急、岩田屋、三越：1月2日",
     shrine: "太宰府天滿宮 24 小時",
-    body: "今次的主場。機場就係市區，地鐵五分鐘到博多。元旦唔好約百貨店，約神社或者 Canal City。",
+    body: "今次的主場。由香港落機，可以先搭接駁巴士再轉地鐵，或者喺國際線直接搭巴士入市區。元旦可以去神社或者 Canal City。",
     points: [
-      "福岡機場有地鐵，去博多站大約 5 分鐘，去天神大約 11 分鐘。",
-      "截至 2026-12-05，未見今年終夜電車的公告。三が日班次以福岡市交通局、西鐵當日表為準。",
+      "國際線搭免費接駁巴士去國內線南面（車程約 10 分鐘，未計等車），再搭地鐵去博多（約 5 分鐘，只計地鐵）。國際線 1 樓亦有直達博多或天神嘅巴士。",
+      "西鐵 12/31 至 1/1 通宵行車，天神至太宰府約每 30 分鐘一班；福岡市地鐵 12/30 至 1/3 行假日班次，除夕加班車時刻表仍待公布。",
       "詳細鐘點喺上面開門表。"
     ]
   },
@@ -580,6 +580,10 @@ const CITIES = [
 ];
 
 const SOURCES = [
+  { name: "福岡機場：國際線／國內線免費接駁", url: "https://www.fukuoka-airport.jp/en/access/bus2.html" },
+  { name: "福岡機場：直達市區巴士", url: "https://www.fukuoka-airport.jp/en/access/bus.html" },
+  { name: "西鐵：除夕通宵列車時刻表", url: "https://www.nishitetsu.jp/train/newyear_train2/" },
+  { name: "福岡市：地鐵年末年始班次", url: "https://www.city.fukuoka.lg.jp/shicho/koho/fsdweb/reiwa8_dayori/1215/0701.html" },
   { name: "太宰府・筥崎宮初詣 2027", url: "https://yokafuku.jp/tokushu/hatsumode-2027/" },
   { name: "太宰府開門整理（引 12月1日公告）", url: "https://goshuin.note-press.com/articles/dazaifu-tenmangu-shogatsu-2027/" },
   { name: "Canal City 年末年始", url: "https://canalcity.co.jp/information/detail/66" },
