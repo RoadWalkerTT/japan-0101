@@ -15,8 +15,8 @@ const VENUES = [
     kind: "參拜",
     confidence: "官方",
     source: "太宰府天滿宮，2026-12-01",
-    url: "https://yokafuku.jp/tokushu/hatsumode-2027/",
-    note: "御守、祈願、御朱印喺開門期間都辦。御本殿正面參拜已於 2026-09-19 恢復。有車的交通規制，坐西鐵。",
+    url: "https://www.dazaifutenmangu.or.jp/archives/2005",
+    note: "御守、祈願、御朱印喺開門期間都辦。御本殿正面參拜已於 2026-09-19 恢復。有交通管制；1/1–1/3 往太宰府嘅「旅人」巴士停駛，請改搭西鐵電車。",
     hours: {
       "1231": "06:30 開門，通宵",
       "0101": "24 小時",
@@ -31,10 +31,10 @@ const VENUES = [
     kind: "參拜",
     confidence: "官方",
     source: "筥崎宮，2026-11-24",
-    url: "https://yokafuku.jp/tokushu/hatsumode-2027/",
+    url: "https://hakozakigu.or.jp/2026/11/24/1126/",
     note: "地鐵箱崎線箱崎宮前。授與：1月1日 0:00 至 1月2日 20:30，1月3日 8:30–20:30。1月3日玉取祭。",
     hours: {
-      "1231": "0:00 起進入初詣",
+      "1231": "跨日 1/1 00:00 起初詣",
       "0101": "0:00 起通宵",
       "0102": "開至 21:00",
       "0103": "06:00–21:00",
@@ -46,9 +46,9 @@ const VENUES = [
     area: "博多",
     kind: "參拜",
     confidence: "未公布鐘點",
-    source: "よかふくラボ整理",
-    url: "https://yokafuku.jp/tokushu/hatsumode-2027/",
-    note: "博多總鎮守，七隈線櫛田神社前。三が日會多人。2027 開門鐘點未見全文。",
+    source: "福岡縣觀光資訊（交通）",
+    url: "https://www.crossroadfukuoka.jp/spot/12510",
+    note: "由七隈線櫛田神社前站行約 2 分鐘。跨年參拜時段未確認。",
     hours: {
       "1231": "鐘點未公布",
       "0101": "鐘點未公布",
@@ -203,12 +203,12 @@ const VENUES = [
   },
   {
     name: "啦啦寶都福岡",
-    area: "香椎",
+    area: "博多區那珂",
     kind: "商場",
     confidence: "官方",
     source: "ららぽーと福岡，2026-12-02",
     url: "https://mitsui-shopping-park.com/lalaport/fukuoka/info/3704341.html",
-    note: "元旦照開，係市區百貨店全休時的另一個選擇。個別店可能唔同。",
+    note: "JR 竹下站步行約 9 分鐘。元旦餐廳同美食廣場 11:00–20:00，個別店可能唔同。",
     hours: {
       "1231": "店 10:00–18:00",
       "0101": "店 10:00–19:00",
@@ -221,14 +221,14 @@ const VENUES = [
     name: "天神地下街",
     area: "天神",
     kind: "商場",
-    confidence: "每年慣例",
-    source: "天神地下街往年元旦休",
-    url: "https://www.tenchika.com/",
-    note: "每年元旦全日休。2027 年單獨公告如果有改，以官網為準。",
+    confidence: "官方",
+    source: "天神地下街，2026-12-15",
+    url: "https://www.tenchika.com/topics/detail.php?id=585",
+    note: "12/31 餐飲最早 07:00 開、一般 17:00 關，部分店至 19:00。1/1 店舖同停車場休；1/2 初賣，餐飲各店不同。日本時間。",
     hours: {
-      "1231": "平常",
+      "1231": "商店 10:00–17:00",
       "0101": "休",
-      "0102": "平常",
+      "0102": "商店 10:00–20:00",
       "0103": "平常",
       "0104": "平常"
     }
@@ -322,7 +322,7 @@ const PLANS = [
     steps: [
       "想凌晨去太宰府，可搭西鐵除夕通宵車。由西鐵福岡（天神）出發，部分班次要喺西鐵二日市轉車。",
       "唔想出市區，就去筥崎宮。地鐵箱崎宮前，由零時開到初二晚上。",
-      "博多站內櫛田神社最近，但 2027 鐘點未公布，當後備。"
+      "櫛田神社由七隈線櫛田神社前站行約 2 分鐘。跨年參拜時段未確認，出發前先查。"
     ]
   },
   {
@@ -330,7 +330,7 @@ const PLANS = [
     title: "想食同買",
     steps: [
       "百貨店全休。去 Canal City，商店 10:00，餐廳 11:00。",
-      "香椎啦啦寶都照開到 19:00，適合唔想擠博多的人。",
+      "博多區那珂嘅啦啦寶都商店開到 19:00，JR 竹下站步行約 9 分鐘。",
       "只想快速食麵：博多站麵街道 11:00–18:00，唔使離開車站。"
     ]
   },
@@ -361,7 +361,8 @@ const CITIES = [
     body: "今次的主場。由香港落機，可以先搭接駁巴士再轉地鐵，或者喺國際線直接搭巴士入市區。元旦可以去神社或者 Canal City。",
     points: [
       "國際線搭免費接駁巴士去國內線南面（車程約 10 分鐘，未計等車），再搭地鐵去博多（約 5 分鐘，只計地鐵）。國際線 1 樓亦有直達博多或天神嘅巴士。",
-      "西鐵 12/31 至 1/1 通宵行車，天神至太宰府約每 30 分鐘一班；福岡市地鐵 12/30 至 1/3 行假日班次，除夕加班車時刻表仍待公布。",
+      "西鐵 12/31 至 1/1 通宵行車，天神至太宰府約每 30 分鐘一班；福岡市地鐵 12/30 至 1/3 行假日班次，1/1 凌晨 0 時至 2 時幾加開 30 班，唔係通宵。",
+      "1/1–1/3 博多巴士總站／機場國際線直達太宰府嘅「旅人」巴士停駛；可改喺天神搭西鐵日間直通「初詣號」。",
       "詳細鐘點喺上面開門表。"
     ]
   },
@@ -584,8 +585,13 @@ const SOURCES = [
   { name: "福岡機場：直達市區巴士", url: "https://www.fukuoka-airport.jp/en/access/bus.html" },
   { name: "西鐵：除夕通宵列車時刻表", url: "https://www.nishitetsu.jp/train/newyear_train2/" },
   { name: "福岡市：地鐵年末年始班次", url: "https://www.city.fukuoka.lg.jp/shicho/koho/fsdweb/reiwa8_dayori/1215/0701.html" },
-  { name: "太宰府・筥崎宮初詣 2027", url: "https://yokafuku.jp/tokushu/hatsumode-2027/" },
-  { name: "太宰府開門整理（引 12月1日公告）", url: "https://goshuin.note-press.com/articles/dazaifu-tenmangu-shogatsu-2027/" },
+  { name: "福岡市地鐵：除夕加班車公告及時刻表", url: "https://subway.city.fukuoka.lg.jp/topics/detail.php?id=2392" },
+  { name: "西鐵：年末年始巴士安排（福岡、宗像、二日市）", url: "https://www.nishitetsu.jp/userfiles/page_contents/aebc0d9bc27ea362d87c34478f704494.pdf" },
+  { name: "西鐵：1/1–1/3 日間直通初詣號", url: "https://www.nishitetsu.jp/train/newyear_train3/" },
+  { name: "太宰府天滿宮初詣", url: "https://www.dazaifutenmangu.or.jp/archives/2005" },
+  { name: "筥崎宮初詣", url: "https://hakozakigu.or.jp/2026/11/24/1126/" },
+  { name: "天神地下街年末年始營業時間", url: "https://www.tenchika.com/topics/detail.php?id=585" },
+  { name: "啦啦寶都福岡交通", url: "https://mitsui-shopping-park.com/tw/lalaport/fukuoka/access/train.html" },
   { name: "Canal City 年末年始", url: "https://canalcity.co.jp/information/detail/66" },
   { name: "博多阪急營業時間", url: "https://www.hankyu-dept.co.jp/hakata/map/index.html" },
   { name: "岩田屋・福岡三越年末年始", url: "https://www.iwataya-mitsukoshi.mistore.jp/mitsukoshi/news_list/nenmatsunenshi.html" },
