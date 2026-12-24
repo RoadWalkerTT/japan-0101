@@ -1,0 +1,81 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const root = path.join(__dirname, '..');
+const read = (name) => fs.readFileSync(path.join(root, name), 'utf8');
+
+test('CSP is enforced on every route and permits only intended local assets', () => {
+  const config = JSON.parse(read('vercel.json'));
+  const entry = config.headers.find((rule) => rule.source === '/(.*)');
+  const h = Object.fromEntries(entry.headers.map(({ key, value }) => [key.toLowerCase(), value]));
+  const csp = Object.fromEntries(h['content-security-policy'].split(';').map((chunk) => {
+    const [name, ...sources] = chunk.trim().split(/\s+/);
+    return [name, sources];
+  }));
+  for (const key of ['default-src', 'connect-src', 'object-src', 'base-uri', 'form-action', 'frame-ancestors', 'worker-src']) {
+    assert.deepEqual(csp[key], ["'none'"], key);
+  }
+  for (const key of ['script-src', 'style-src', 'font-src']) assert.deepEqual(csp[key], ["'self'"], key);
+  assert.deepEqual(csp['img-src'], ["'self'", 'data:']);
+  assert.equal(h['x-content-type-options'], 'nosniff');
+  assert.equal(h['x-frame-options'], 'DENY');
+  assert.equal(h['referrer-policy'], 'strict-origin-when-cross-origin');
+  for (const feature of ['camera','microphone','geolocation','payment','usb']) assert.ok(h['permissions-policy'].includes(feature + '=()'));
+  const html = read('index.html');
+  for (const [, resource] of html.matchAll(/<script[^>]*src=["']([^"']+)["']/g)) {
+    assert.ok(!/^(?:[a-z]+:|\/\/)/i.test(resource));
+    assert.ok(fs.existsSync(path.join(root, resource)));
+  }
+  for (const [, resource] of html.matchAll(/<link[^>]*href=["']([^"']+)["']/g)) {
+    // The inline favicon is intentionally a data: image, never active script.
+    if (resource.startsWith('data:image/svg+xml,')) continue;
+    assert.ok(!/^(?:[a-z]+:|\/\/)/i.test(resource));
+    assert.ok(fs.existsSync(path.join(root, resource)));
+  }
+  assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/i);
+  assert.doesNotMatch(html, /<script(?:\s[^>]*)?>\s*[^<\s]/i);
+  assert.doesNotMatch(html, /\son\w+\s*=/i);
+  assert.doesNotMatch(read('styles.css'), /@import|url\(\s*["']?(?:https?:|\/\/)/i);
+});
+
+test('real app initializes and only accepts allowlisted date hash values', () => {
+  function element() {
+    return {
+      children: [],
+      append(...children) { this.children.push(...children); },
+      replaceChildren(...children) { this.children = children; },
+      setAttribute() {},
+      addEventListener() {},
+      get childElementCount() { return this.children.length; },
+    };
+  }
+  const selectors = new Map();
+  const location = { hash: '#d=0103' };
+  const ctx = vm.createContext({
+    URLSearchParams, location,
+    history: { replaceState(_state, _title, hash) { location.hash = hash; } },
+    window: { matchMedia: () => ({ matches: true }), addEventListener() {} },
+    document: {
+      createElement: element,
+      querySelector(selector) {
+        if (!selectors.has(selector)) selectors.set(selector, element());
+        return selectors.get(selector);
+      },
+    },
+  });
+  vm.runInContext(read('data.js'), ctx);
+  vm.runInContext(read('app.js'), ctx);
+  assert.equal(vm.runInContext('state.day', ctx), '0103');
+  assert.ok(selectors.get('#venue-list').children.length > 0);
+  for (const invalid of ['#d=constructor','#d=__proto__','#d=0105','#d=%3Cscript%3E','#d=','']) {
+    location.hash = invalid;
+    vm.runInContext('readHash()', ctx);
+    assert.equal(vm.runInContext('state.day', ctx), '0103');
+  }
+  location.hash = '#d=1231';
+  vm.runInContext('readHash(); render()', ctx);
+  assert.equal(vm.runInContext('state.day', ctx), '1231');
+  assert.match(selectors.get('#dock-label').textContent, /12\/31/);
+});
