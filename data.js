@@ -34,7 +34,7 @@ const VENUES = [
     url: "https://hakozakigu.or.jp/2026/11/24/1126/",
     note: "地鐵箱崎線箱崎宮前。參拜 1/1 00:00 至 1/2 21:00 連續開放。授與：12/31 08:30–17:00、1/1 00:00 至 1/2 20:30、1/3 08:30–20:30。1/1–6 巴士改道；1/3 玉取祭。",
     hours: {
-      "1231": "跨日 1/1 00:00 起初詣",
+      "1231": "大門未核實；授與08:30–17:00",
       "0101": "0:00 起通宵",
       "0102": "開至 21:00",
       "0103": "06:00–21:00",
@@ -64,9 +64,9 @@ const VENUES = [
     confidence: "官方",
     source: "筑前國一之宮 住吉神社",
     url: "https://www.nihondaiichisumiyoshigu.jp/news/3273/",
-    note: "1/1–2 全日開放；1/3 元始祭 09:00，1/4–5 06:00–19:00。",
+    note: "1/1–2 全日開放；1/3 09:00 三日惠比須神社例祭，1/4–5 06:00–19:00。授與所 12/31 23:00 起，1/1 至22:00，1/2–3 08:00–22:00。",
     hours: {
-      "1231": "本頁未核實",
+      "1231": "大門未核實；授與23:00起",
       "0101": "全日",
       "0102": "全日",
       "0103": "開至 22:00",
@@ -77,16 +77,16 @@ const VENUES = [
     name: "宗像大社",
     area: "宗像",
     kind: "參拜",
-    confidence: "活動已寫",
-    source: "よかふくラボ整理",
-    url: "https://yokafuku.jp/tokushu/hatsumode-2027/",
-    note: "元日 0:00 開門。1月1日歲旦祭，1月3日元始祭。由博多過去要預時間。",
+    confidence: "官方",
+    source: "宗像大社，2026-12-25",
+    url: "https://munakata-taisha.or.jp/archives/1579",
+    note: "1/1 00:00 至 1/4 00:00 神門及授與所連續開放；1/1–3 祈願、御朱印 08:00–19:00。1/4–11 神門 06:00–17:00，授與／祈願／御朱印 08:00–17:00。JR 東郷站玄海 BRT 12/31–1/3 停駛。",
     hours: {
-      "1231": "跨日 0:00 開門",
-      "0101": "0:00 開門",
-      "0102": "鐘點未公布",
-      "0103": "元始祭",
-      "0104": "鐘點未公布"
+      "1231": "跨日 00:00 開門",
+      "0101": "全日",
+      "0102": "全日",
+      "0103": "全日（至1/4 00:00）",
+      "0104": "06:00–17:00"
     }
   },
   {
@@ -176,7 +176,7 @@ const VENUES = [
     confidence: "官方",
     source: "JR博多シティ，2026-11-26",
     url: "https://www.jrhakatacity.com/newsevent/detail/?cd=000904",
-    note: "1–8 樓元旦休。地下 1 有部分店照開。9–10 樓食堂元旦休。1月2日可能提早開。",
+    note: "主商場 1–8 樓元旦休；但 2F Starbucks、B1 部分店（例如麥當勞 11:00–21:00）例外。9–10 樓食堂元旦休；1/2 或提早開。",
     hours: {
       "1231": "10:00–18:00",
       "0101": "1–8 樓休",
@@ -282,19 +282,40 @@ const VENUES = [
     }
   },
   {
+    name: "Yodobashi 博多",
+    area: "博多站", kind: "商場", confidence: "官方",
+    source: "Yodobashi，2026-12-4", url: "https://www.yodobashi.com/ec/support/news/2612040033654/index.html",
+    note: "網購取貨24小時不等於店內營業時間；商場其他店另計。",
+    hours: { "1231": "09:30–20:00", "0101": "08:00–21:00", "0102": "09:30–21:00", "0103": "09:30–21:00", "0104": "09:30–22:00" }
+  },
+  {
+    name: "博多一番街",
+    area: "博多站", kind: "車站", confidence: "官方",
+    source: "博多一番街，2026-12-21", url: "https://hakata-1bangai.com/news/detail323.html",
+    note: "元旦僅6店：Inaba 09–19:30、Longhu 11–18、Hyakusai 10–20、 一幸舍10–17、Kanaya 07–23、大山11–23；其他日期各店時段不同。",
+    hours: { "1231": "多數至20:00；個別較晚", "0101": "6間店開", "0102": "通常（各店）", "0103": "通常（各店）", "0104": "通常（各店）" }
+  },
+  {
+    name: "柳橋連合市場",
+    area: "柳橋", kind: "商場", confidence: "官方",
+    source: "市場協會，2026-12-24", url: "https://yanagibashi-rengo.net/news/2026%E5%B9%B4%E6%9C%AB%E3%81%AE%E5%96%B6%E6%A5%AD%E3%81%AE%E3%81%8A%E3%81%97%E3%82%89%E3%81%9B/",
+    note: "市場1/1–4原則休市、1/5初賣，12/31各店營業各異。",
+    hours: { "1231": "各店不同", "0101": "休市（原則）", "0102": "休市（原則）", "0103": "休市（原則）", "0104": "休市（原則）" }
+  },
+  {
     name: "唐吉訶德中洲",
     area: "中洲",
     kind: "通宵",
     confidence: "通宵店慣例",
-    source: "中洲店為 24 小時店",
-    url: "https://www.donki.com/",
-    note: "藥妝、食物、轉換插頭。節日罕有全日休，出發前仍可看分店頁。",
+    source: "中洲分店一般營業時間",
+    url: "https://www.donki-global.com/zhtw/store/shop_detail.php?shop_id=278",
+    note: "官網通常24小時，2026–27 特別假日時段未核實。藥妝、食物、轉換插頭，出發前先查分店。",
     hours: {
-      "1231": "24 小時",
-      "0101": "24 小時",
-      "0102": "24 小時",
-      "0103": "24 小時",
-      "0104": "24 小時"
+      "1231": "通常24小時；節日未核實",
+      "0101": "通常24小時；節日未核實",
+      "0102": "通常24小時；節日未核實",
+      "0103": "通常24小時；節日未核實",
+      "0104": "通常24小時；節日未核實"
     }
   },
   {
@@ -581,6 +602,10 @@ const CITIES = [
 ];
 
 const SOURCES = [
+  { name: "宗像大社初詣", url: "https://munakata-taisha.or.jp/archives/1579" },
+  { name: "博多住吉神社初詣", url: "https://www.nihondaiichisumiyoshigu.jp/news/3273/" },
+  { name: "糸島巴士年末年始", url: "https://www.showa-bus.jp/2026/12/17/newyear_202526/" },
+  { name: "北九州 THE OUTLETS 年末年始", url: "https://the-outlets-kitakyushu.aeonmall.com/news/detail/6847" },
   { name: "福岡機場免費接駁巴士尾班", url: "https://www.fukuoka-airport.jp/access/bus2.html" },
   { name: "西鐵機場國際線往博多站筑紫口", url: "https://www.nishitetsu.jp/userfiles/page_contents/2870e9f25916adb1d92af8328e6b4d89.pdf" },
   { name: "太宰府初詣交通及社區巴士", url: "https://dazaifu.org/events/event5692/" },

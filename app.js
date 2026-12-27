@@ -10,7 +10,7 @@ const dayName = (id) => DAYS.find((d) => d.id === id);
 function tone(text) {
   if (!text) return "unknown";
   if (text.startsWith("休") || text.includes("樓休")) return "shut";
-  if (text.includes("未公布") || text.includes("未定")) return "unknown";
+  if (text.includes("未公布") || text.includes("未定") || text.includes("未核實")) return "unknown";
   return "open";
 }
 
