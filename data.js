@@ -485,18 +485,20 @@ const CITIES = [
     name: "沖繩・那霸",
     airport: "OKA",
     region: "沖繩",
-    flight: "約 2 小時",
+    flight: "約 2 小時 35 分（按航班）",
     band: "元旦有直飛",
     freq: "密",
     airlines: "香港快運、香港航空",
-    shop: "國際通有開有休。牧志市場元旦多數休。",
-    hatsuuri: "本地百貨店按各店公告",
+    shop: "國際通按各店；第一牧志公設市場 1/1–3 休。",
+    hatsuuri: "RYUBO 百貨 1/2 09:30；PARCO CITY、AEON Rycom 1/1 09:00",
     shrine: "波上宮",
-    body: "最短的一程。單軌由那霸機場去國際通大約 15 分鐘。氣溫大約十餘至二十度，同福岡差一件大褸。",
+    body: "單軌由那霸機場往國際通兩端，縣廳前站約 14 分鐘、牧志站約 16 分鐘。冬日海風較涼，留意當日天氣。",
     points: [
-      "波上宮係那霸最主要的初詣。2027 開門鐘點未見全文，當住元旦會開、會逼。",
-      "首里城公園收費區 1/1–3 08:30–18:00，一般收費區不用預約；正殿內部新春活動須指定時段。12/31 Yui-Rail 午夜只有一班由那霸機場往牧志，不是全線通宵。",
-      "海可以行，泳要看當日風浪。1月海水仍然涼。"
+      "波上宮 2027 官方授與所：1/1 00:00–05:00、07:00–22:00；1/2–3 07:00–22:00；1/4 起09:00–17:00。祈禱另計，1/4 不受理。1/2 14:00 獅子舞、1/3 10:00 元始祭。以上非全境開門時刻，神社前指定道路12/31 23:00 至1/1 03:00 限行人。",
+      "沖繩 Yui-Rail 12/31–1/3 加密假日班次；除夕跨年只有一班 1/1 00:00 由那霸機場往牧志，非全線通宵；1/1 星期五晚無深夜臨時車。1/1–3 首里山川一帶部分巴士改道，留意回程。",
+      "首里城冬季收費區 08:30–18:00（末入17:30），免費區08:00–18:30。一般收費區不用預約，2026/11/23 重開的正殿內部任何日子均須指定時段（當日有名額才可補訂），非只限新春活動。1/1–2 朝拜御規式10:00，1/3 國王王妃出御10、11、12點。",
+      "第一牧志公設市場 1/1–3 官方休市，國際通其他商戶各自安排。RYUBO 百貨 1/1 休、1/2 正門09:30初賣；浦添 PARCO CITY 1/1 09:00–21:00，AEON Rycom 專門店街 1/1 09:00–22:00，餐廳、個別店另計。",
+      "沖繩美麗海水族館年末年始預定08:30–18:30（末入17:30），但 1/4–9 因修繕暫停海豚劇場表演，海洋博公園 12/30 部分設施（包括熱帶 Dream Center）休館，水族館照開。冬季可到海邊散步，波之上沙灘官方遊泳時段只限4–10月，元旦勿當泳季。"
     ]
   },
   {
@@ -583,15 +585,15 @@ const CITIES = [
     flight: "約 2 小時",
     band: "季節線",
     freq: "未飛",
-    airlines: "香港快運，2027-03-25 起",
+    airlines: "香港快運（3月尾後按日期查）",
     shop: "元旦無直飛，唔使排商場。",
     hatsuuri: "—",
-    shrine: "3月尾先至有直飛",
-    body: "直飛 2027年3月25日先開始。大約星期四至六，同星期日有早機。元旦要去石垣，只可以轉機。",
+    shrine: "元旦未見直飛",
+    body: "石垣機場 2027年1–2月公開時刻表未列香港定期直航；香港快運官網已見3月尾航班，確切復飛日及每週班次未核實。元旦計劃經那霸等地轉機。",
     points: [
-      "12月同 1月的直飛班表係零。頁面上的香港快運票價如果要轉機，飛機時間會寫住中停。",
+      "元旦未見香港定期直航，臨時包機不在機場班表範圍。訂位時確認是否直航及實際出發日。",
       "3月尾之後，石垣的海、川平灣、竹富島先係這條線的理由。",
-      "公設市場多數星期一休，去之前看星期。"
+      "石垣市公設市場通常第2、4個星期日休；市政府列1/1–3休，店別另計，唔係每個星期一休。"
     ]
   },
   {
@@ -608,9 +610,9 @@ const CITIES = [
     shrine: "夏季先飛",
     body: "下地島機場公布的 2026年10月25日至 2027年3月27日航班表，國際線只有韓國同台灣，冇香港。元旦去宮古要經那霸或其他地方轉。",
     points: [
-      "這條線係夏天的季節線，2025 年飛到 10月24日。下一個夏天的日子未在本頁核到。",
+      "香港快運官告此為季節線；2027 夏期復飛日尚未核實。冬期機場班表列 Skymark 每日兩班由那霸往下地島，按日確認及預留轉機。",
       "冬天風大，海唔適合當游泳行程。",
-      "那霸全年有香港直飛。想元旦去沖繩，飛那霸。"
+      "元旦若想直飛沖繩，優先查那霸航班；下地島須另作轉機安排。"
     ]
   }
 ];
@@ -715,6 +717,25 @@ const SOURCES = [
   { name: "札幌觀光協會北海道神宮", url: "https://www.sapporo.travel/spot/facility/hokkaido_shrine/" },
   { name: "札幌地下鐵圓山公園站時間表", url: "https://www.city.sapporo.jp/st/s110/94273.html" },
   { name: "札幌 JR Tower 年末年始", url: "https://www.jr-tower.jp/topics/20261218_02.html" },
+  { name: "波上宮令和九年授與所", url: "https://www.naminouegu.jp/index.html" },
+  { name: "沖繩縣警新年交通管制", url: "https://www.police.pref.okinawa.jp/docs/2026122400021/" },
+  { name: "沖繩單軌機場各站時間", url: "https://www.yui-rail.co.jp/routemap/nahakuko/?t=timetable" },
+  { name: "沖繩單軌星期五深夜列車", url: "https://yui-rail.co.jp/news/11714/" },
+  { name: "首里山川巴士改道", url: "https://daiichibus.co.jp/news/2026122401/" },
+  { name: "首里城冬季開放時間", url: "https://oki-park.jp/shurijo/info/15/" },
+  { name: "首里城正殿內部參觀預約", url: "https://oki-park.jp/shurijo/ticket_guide/11416" },
+  { name: "那霸市第一牧志公設市場休市日", url: "https://www.city.naha.okinawa.jp/business/sangyou/1003586/1003595/1003597.html" },
+  { name: "RYUBO 百貨 2027 初商", url: "https://ryubo.jp/ryubo-newyears-sale2027/" },
+  { name: "浦添 PARCO CITY 年末年始", url: "https://www.parcocity.jp/event/detail/index_cd-001505.html" },
+  { name: "AEON Rycom 年末年始", url: "https://okinawarycom.aeonmall.jp/news/mallnews/8e2deb14-a605-4586-aaa7-b785289f3466" },
+  { name: "沖繩美麗海水族館年末年始營業", url: "https://churaumi.okinawa/sp/guide/hour/" },
+  { name: "海洋博公園部分開園日", url: "https://oki-park.jp/kaiyohaku/info/31/" },
+  { name: "美麗海海豚劇場表演暫停", url: "https://oki-park.jp/kaiyohaku/inst/77" },
+  { name: "波之上沙灘遊泳期間", url: "https://www.naminouebeach.jp/guidance/beach/" },
+  { name: "香港快運香港至沖繩航線", url: "https://www.hkexpress.com/zh-hk/flights-from-hong-kong-to-okinawa" },
+  { name: "石垣機場定期航班表", url: "https://www.ishigaki-airport.co.jp/fly/timetable/" },
+  { name: "石垣市公設市場休市日", url: "https://www.city.ishigaki.okinawa.jp/kurashi_gyosei/shigoto_sangyo/sangyo/2240.html" },
+  { name: "香港快運下地島季節線", url: "https://www.hkexpress.com/about-us/media-centre/hk-express-resumes-seasonal-flights-to-miyako_shimojishima-japan" },
   { name: "沖繩單軌跨年列車", url: "https://www.yui-rail.co.jp/announce/13007/" },
   { name: "首里城新春活動", url: "https://oki-park.jp/shurijo/events/detail/11583" },
   { name: "仙台市巴士年末年始", url: "https://www.navi.kotsu.city.sendai.jp/dia0101/bustime/bus/index.cgi?MenuSelect=1" },
@@ -750,6 +771,6 @@ const SOURCES = [
   { name: "香港快運日本航點", url: "https://www.hkexpress.com/zh-hk/flights-from-hong-kong-to-japan" },
   { name: "國泰香港飛日本", url: "https://flights.cathaypacific.com/destinations/zh_HK/%E5%BE%9E%E9%A6%99%E6%B8%AF%E5%88%B0%E6%97%A5%E6%9C%AC%E7%9A%84%E8%88%AA%E7%8F%AD" },
   { name: "國泰冬季度福岡・札幌班次", url: "https://www.alojapan.com/1554672/cathay-pacific-to-operate-up-to-157-weekly-round-trips-on-japan-routes-in-winter-schedule/" },
-  { name: "石垣直飛 2027-03-25 起", url: "https://www.directflights.com/HKG-ISG" },
+  { name: "香港快運石垣航線（按日期查）", url: "https://www.hkexpress.com/zh-hk/flights-from-hong-kong-to-ishigaki" },
   { name: "下地島 2026 冬期無香港線", url: "https://shimojishima.jp/notice/notice-2914/" }
 ];
