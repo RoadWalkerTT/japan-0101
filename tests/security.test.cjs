@@ -40,14 +40,15 @@ test('CSP is enforced on every route and permits only intended local assets', ()
   assert.doesNotMatch(read('styles.css'), /@import|url\(\s*["']?(?:https?:|\/\/)/i);
 });
 
-test('real app initializes and only accepts allowlisted date hash values', () => {
+test('real app initializes, only accepts allowlisted date hash values and supports date-specific flight filters', () => {
   function element() {
     return {
       children: [],
       append(...children) { this.children.push(...children); },
       replaceChildren(...children) { this.children = children; },
       setAttribute() {},
-      addEventListener() {},
+      listeners: {},
+      addEventListener(type, fn) { this.listeners[type] = fn; },
       get childElementCount() { return this.children.length; },
     };
   }
@@ -78,4 +79,17 @@ test('real app initializes and only accepts allowlisted date hash values', () =>
   vm.runInContext('readHash(); render()', ctx);
   assert.equal(vm.runInContext('state.day', ctx), '1231');
   assert.match(selectors.get('#dock-label').textContent, /12\/31/);
+  const filter = (name) => {
+    const button = selectors.get('#city-filters').children.find((item) => item.textContent === name);
+    assert.ok(button, name);
+    button.listeners.click();
+    return selectors.get('#city-list').children.slice(1).map((item) => item.id);
+  };
+  assert.deepEqual(filter('元旦當日無直飛'), ['city-komatsu']);
+  const open = filter('元旦有直飛');
+  assert.ok(open.includes('city-fukuoka'));
+  assert.ok(!open.includes('city-komatsu'));
+  assert.deepEqual(filter('季節線'), ['city-ishigaki','city-miyako']);
+  assert.equal(filter('全部').length, 12);
+
 });

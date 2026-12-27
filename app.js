@@ -189,7 +189,7 @@ function renderPlans() {
 function renderCityFilters() {
   const root = document.querySelector("#city-filters");
   root.replaceChildren();
-  ["全部", "元旦有直飛", "季節線"].forEach((band) => {
+  ["全部", "元旦有直飛", "元旦當日無直飛", "季節線"].forEach((band) => {
     const button = el("button", "chip");
     button.type = "button";
     button.textContent = band;
@@ -215,7 +215,7 @@ function renderCities() {
     row.append(el("span", "board-code", city.airport));
     row.append(el("span", "board-name", city.name));
     row.append(el("span", "board-flight", city.flight));
-    row.append(el("span", `pill ${city.band === "季節線" ? "shut" : "open"}`, city.band === "季節線" ? "季節" : city.freq));
+    row.append(el("span", `pill ${city.band === "元旦有直飛" ? "open" : "shut"}`, city.band === "季節線" ? "季節" : city.band === "元旦當日無直飛" ? "1/1無班" : city.freq));
     board.append(row);
   });
   root.append(board);
@@ -228,7 +228,7 @@ function renderCities() {
     titles.append(el("p", "city-region", `${city.region} · ${city.airport}`));
     titles.append(el("h3", null, city.name));
     head.append(titles);
-    head.append(el("p", `pill ${city.band === "季節線" ? "shut" : "open"}`, city.band));
+    head.append(el("p", `pill ${city.band === "元旦有直飛" ? "open" : "shut"}`, city.band));
     card.append(head);
     card.append(el("p", "city-body", city.body));
     const facts = el("dl", "facts");
