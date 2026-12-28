@@ -95,6 +95,18 @@ p { margin: 0.4em 0; }
 .top-nav a { color: #f6efe4; text-decoration: none; font-size: 0.92rem; }
 .top-nav a:hover { color: var(--gold); }
 
+/* Dated, static advisory: visible even without JavaScript. */
+.weather-advisory {
+  padding: 1rem 4vw;
+  color: var(--shut);
+  background: var(--shut-bg);
+  border-block: 1px solid var(--shut);
+  overflow-wrap: anywhere;
+}
+.weather-advisory-title { font-size: 1.15rem; margin: 0 0 0.5rem; }
+.weather-advisory-title time { font-size: 0.9rem; }
+.weather-advisory-links { font-size: 0.95rem; }
+
 .hero {
   display: grid;
   grid-template-columns: 1.3fr 0.9fr;

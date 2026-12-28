@@ -93,3 +93,22 @@ test('real app initializes, only accepts allowlisted date hash values and suppor
   assert.equal(filter('全部').length, 12);
 
 });
+
+test('dated weather advisory is static, prominent and separates forecasts from operation status', () => {
+  const html = read('index.html');
+  const advisory = html.match(/<aside class="weather-advisory"[\s\S]*?<\/aside>/)?.[0];
+  assert.ok(advisory);
+  assert.ok(html.indexOf(advisory) < html.indexOf('<section class="hero">'));
+  assert.match(advisory, /datetime="2026-12-28"/);
+  assert.match(advisory, /12\/31–1\/1/);
+  assert.match(advisory, /並非已確認停運/);
+  for (const url of [
+    'https://www.jma.go.jp/jma/press/2612/28a/20261228.html',
+    'https://www.mlit.go.jp/report/press/mizukokudo06_hh_000369.html',
+    'https://www3.jrhokkaido.co.jp/webunkou/area_spo_tc.html',
+    'https://www.hokkaido-airports.com/zh-CHT/new-chitose/airport/fis/',
+    'https://trafficinfo.westjr.co.jp/h_shinkansen.html',
+    'https://komatsuairport.jp/flight/hongkong.html',
+    'https://mybooking.hkexpress.com/ja/flight-status',
+  ]) assert.ok(advisory.includes('href="' + url + '"'), url);
+});
