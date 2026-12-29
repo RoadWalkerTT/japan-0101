@@ -125,3 +125,13 @@ test('Fukuoka advisory is dated separately and distinguishes risk, schedules and
     assert.ok(advisory.includes(url), url);
   }
 });
+
+test('countdown is a dedicated static section with nine sourced entries and transport caveats', () => {
+  const html = read('index.html');
+  const countdown = html.match(/<section id="countdown"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(countdown);
+  assert.ok(html.includes('href="#countdown"'));
+  assert.equal((countdown.match(/<li>/g) || []).length, 9);
+  for (const phrase of ['毋須預約', '先查名額', '餘票先查官方', '含稅及服務費', '唔係真煙花', '市外', '只限新年住宿套餐客人', '只限住客', '不會放煙花', '唔係通宵', '未核實深夜去程及返程']) assert.ok(countdown.includes(phrase), phrase);
+  for (const path of ['lvfevent261204/', 'lvy5oatnc/', 'theater/detail/50', 'dining/bar-fizz', 'fukuokatower.co.jp/lightup/', 'feature/fukuoka_coutdown', 'site/kanko/25304.html', 'event/11291', 'event/newyear-2027/', 'nennmatsunenshi_event/', 'topics/detail.php?id=2392', 'train/newyear_train2/']) assert.ok(countdown.includes(path), path);
+});

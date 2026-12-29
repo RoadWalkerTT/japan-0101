@@ -306,6 +306,9 @@ p { margin: 0.4em 0; }
   border-top: 1px solid rgba(224, 193, 122, 0.35);
   padding-top: 0.8rem;
 }
+#countdown { scroll-margin-top: 11rem; }
+.countdown-grid article { border-top: 1px solid var(--line); padding-top: 0.8rem; }
+.countdown-note { background: var(--shut-bg); color: var(--shut); padding: 0.8rem; margin-top: 1.2rem; }
 .plans {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
