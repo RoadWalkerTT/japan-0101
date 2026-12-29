@@ -112,3 +112,16 @@ test('dated weather advisory is static, prominent and separates forecasts from o
     'https://mybooking.hkexpress.com/ja/flight-status',
   ]) assert.ok(advisory.includes('href="' + url + '"'), url);
 });
+
+test('Fukuoka advisory is dated separately and distinguishes risk, schedules and closures', () => {
+  const html = read('index.html');
+  const advisory = html.match(/<div class="fukuoka-advisory"[\s\S]*?<\/div>/)?.[0];
+  assert.ok(advisory);
+  assert.ok(html.indexOf(advisory) < html.indexOf('<section class="hero">'));
+  for (const phrase of ['datetime="2026-12-29"', '1/1–3', '平地亦可能積雪', '唔代表一定停運', '12/29–30', '1/2–3', '指定席', '≤100Wh', '部分航空公司', '戶外園區仍可進入', '資訊服務停用唔代表渡輪停航']) {
+    assert.ok(advisory.includes(phrase), phrase);
+  }
+  for (const url of ['www.imoc.co.jp/', 'www.data.jma.go.jp/', '20261127_1204_Crowd_Forecast_Calendar.pdf', 'www.jrkyushu.co.jp/trains/unkou.php', 'subway.city.fukuoka.lg.jp/status/', 'www.fukuoka-airport.jp/tw/traffic_info.html', 'winterairportuse2026.html', 'news/detail/1106', 'news/detail/1108', 'kyakusen/shisei/oshirase.html']) {
+    assert.ok(advisory.includes(url), url);
+  }
+});

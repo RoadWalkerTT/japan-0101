@@ -106,6 +106,7 @@ p { margin: 0.4em 0; }
 .weather-advisory-title { font-size: 1.15rem; margin: 0 0 0.5rem; }
 .weather-advisory-title time { font-size: 0.9rem; }
 .weather-advisory-links { font-size: 0.95rem; }
+.fukuoka-advisory { border-top: 1px solid currentColor; margin-top: 1rem; padding-top: 0.8rem; }
 
 .hero {
   display: grid;
