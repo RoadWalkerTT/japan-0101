@@ -231,3 +231,10 @@ test('Osaka rail advisory separates north Kansai risks from unconfirmed local NY
   const city=read('data.js').split('id: "osaka"')[1].split('id: "nagoya"')[0];
   for(const text of ['北陸線長濱–敦賀','大阪環狀線或除夕臨時車已確認取消','夢咲線櫻島至西九條']) assert.ok(city.includes(text),text);
 });
+
+test('Fukuoka city ferries show planned holiday suspensions with departing port distinctions', () => {
+  const html=read('index.html');
+  for(const text of ['志賀島線 12/31–1/3','能古出發 05:00、06:00','姪浜出發 05:15、06:15','玄界島 1/1–2 由島出發 09:00、15:45','博多出發 09:45、16:30','小呂島 1/1 全日原定停航','1/2 島出發 09:00、姪浜出發 15:00','假日班表非天氣欠航','r8nenmatunensidaiya.pdf','資訊服務停用唔代表渡輪停航']) assert.ok(html.includes(text),text);
+  const city=read('data.js').split('id: "fukuoka"')[1].split('id: "tokyo"')[0];
+  for(const text of ['小呂島1/1停航','玄界島1/1–2','唔係天氣欠航']) assert.ok(city.includes(text),text);
+});
