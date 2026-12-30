@@ -207,3 +207,11 @@ test('Sendai wind advisory identifies exact routes, times and uncertainty', () =
   const city=read('data.js').split('id: "sendai"')[1].split('id: "hiroshima"')[0];
   for(const text of ['強風可能延誤／停駛','仙台至松島海岸並非上述指定路段','日出船未確認取消']) assert.ok(city.includes(text),text);
 });
+
+test('Komatsu regional rail weather warning distinguishes risk from scheduled flights', () => {
+  const notice=read('index.html').match(/<div class="fukuoka-advisory" aria-labelledby="komatsu-advisory-title">[\s\S]*?<\/div>/)?.[0];
+  assert.ok(notice);
+  for(const text of ['1/1 日間至 1/2','可能延誤或停駛','未確認取消','七尾線津幡–七尾','小濱線敦賀–東舞鶴','首班至晚間','元旦無香港定期直飛係原定班表','未確認香港至小松因天氣取消','en/h_shinkansen/','en/hokuriku/']) assert.ok(notice.includes(text),text);
+  const city=read('data.js').split('id: "komatsu"')[1].split('id: "ishigaki"')[0];
+  for(const text of ['12/30 17:16','七尾線津幡–七尾','小濱線敦賀–東舞鶴','香港至小松航班未確認因天氣取消']) assert.ok(city.includes(text),text);
+});
