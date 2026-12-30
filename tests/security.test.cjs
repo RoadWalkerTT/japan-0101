@@ -223,3 +223,11 @@ test('Okinawa Jan 1–3 island suspension and Marix reroute are limited to named
   const city=read('data.js').split('id: "naha"')[1].split('id: "sendai"')[0];
   for(const text of ['Mitsushima','12/31 15:00','本部港','只限該航次']) assert.ok(city.includes(text),text);
 });
+
+test('Osaka rail advisory separates north Kansai risks from unconfirmed local NYE train cancellations', () => {
+  const notice=read('index.html').match(/<div class="fukuoka-advisory" aria-labelledby="osaka-advisory-title">[\s\S]*?<\/div>/)?.[0];
+  assert.ok(notice);
+  for(const text of ['12/30 16:40 JST','北陸線長濱–敦賀','琵琶湖線米原–長濱','湖西線近江今津–近江鹽津','由首班起可能延誤或停駛','Thunderbird／Shirasagi','12/31 約16:30 JST','並非已確認大阪環狀線或除夕臨時車取消','en/kansai/']) assert.ok(notice.includes(text),text);
+  const city=read('data.js').split('id: "osaka"')[1].split('id: "nagoya"')[0];
+  for(const text of ['北陸線長濱–敦賀','大阪環狀線或除夕臨時車已確認取消','夢咲線櫻島至西九條']) assert.ok(city.includes(text),text);
+});
