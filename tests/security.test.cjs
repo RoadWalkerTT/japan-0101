@@ -215,3 +215,11 @@ test('Komatsu regional rail weather warning distinguishes risk from scheduled fl
   const city=read('data.js').split('id: "komatsu"')[1].split('id: "ishigaki"')[0];
   for(const text of ['12/30 17:16','七尾線津幡–七尾','小濱線敦賀–東舞鶴','香港至小松航班未確認因天氣取消']) assert.ok(city.includes(text),text);
 });
+
+test('Okinawa Jan 1–3 island suspension and Marix reroute are limited to named services', () => {
+  const notice=read('index.html').match(/<div class="fukuoka-advisory" aria-labelledby="okinawa-advisory-title">[\s\S]*?<\/div>/)?.[0];
+  assert.ok(notice);
+  for(const text of ['1/1–3','座間味／阿嘉↔渡嘉敷阿波連','並非座間味↔阿嘉及那霸所有船班停航','12/30 18:00','名瀨（有條件靠港）','12/31 15:00','德之島、沖永良部島、與論島及本部港','指定航次','sempaku/mitsushima/','downstream20261230/']) assert.ok(notice.includes(text),text);
+  const city=read('data.js').split('id: "naha"')[1].split('id: "sendai"')[0];
+  for(const text of ['Mitsushima','12/31 15:00','本部港','只限該航次']) assert.ok(city.includes(text),text);
+});
