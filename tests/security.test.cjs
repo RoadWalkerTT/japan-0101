@@ -198,3 +198,12 @@ test('Hiroshima warning separates a possible Jan 1 suspension from the planned t
   const city=read('data.js').split('id: "hiroshima"')[1].split('id: "takamatsu"')[0];
   for(const text of ['原定除夕通宵','1/1 可能停航或減班','尚未確認全日取消','06:25','12/30 免費穿梭巴士']) assert.ok(city.includes(text),text);
 });
+
+test('Sendai wind advisory identifies exact routes, times and uncertainty', () => {
+  const html=read('index.html');
+  const notice=html.match(/<div class="fukuoka-advisory" aria-labelledby="sendai-advisory-title">[\s\S]*?<\/div>/)?.[0];
+  assert.ok(notice);
+  for(const text of ['可能延誤或停駛','09:00–21:00','12:00–18:00','仙石東北線仙台–石卷','仙石線高城町–石卷','東北本線白石–一關','無代行交通','仙台–利府原定正常','並非上述仙石線指定路段','松島日出船未確認取消','traininfo.jreast.co.jp']) assert.ok(notice.includes(text),text);
+  const city=read('data.js').split('id: "sendai"')[1].split('id: "hiroshima"')[0];
+  for(const text of ['強風可能延誤／停駛','仙台至松島海岸並非上述指定路段','日出船未確認取消']) assert.ok(city.includes(text),text);
+});
