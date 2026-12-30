@@ -160,3 +160,12 @@ test('Okinawa countdown is separately sourced and distinguishes event and ferry 
   assert.equal((section.match(/<li>/g) || []).length, 7);
   for (const phrase of ['estevent261125en/', 'notice/8595/', 'news/557/', 'southgatehotel.jp/topics/', '1716651', 'mabuni-festival/', 'chatan.hiltonjapan.co.jp/', '20 歲以下不可入場', '23:50 Hilton 雷射倒數', '並非午夜煙花', '20:00 預定真正煙花', '唔係全線通宵', '12/31–1/2 行祝日班次', '12/30 高速船第2班因海況欠航', '渡嘉敷村', '高速船時刻表四班均標示欠航', '頁首文字與表格有矛盾', '唔代表 12/31 已取消', '12/27–1/3 停車場預計繁忙', '餘票未核實']) assert.ok(section.includes(phrase), phrase);
 });
+
+test('Tokyo countdown is separately sourced with weather decision, tickets and precise late trains', () => {
+  const html = read('index.html');
+  const section = html.match(/<section id="tokyo-countdown"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  assert.ok(html.includes('href="#tokyo-countdown"'));
+  assert.equal((section.match(/<li>/g) || []).length, 5);
+  for (const phrase of ['tokyo-nighttime-project.jp/tny/', 'tokyo-nighttime-project.jp/tbr/', '無即場票', '現場倒數已取消', '往竹芝／淺草特別遊船亦取消', '12/31 約 19:00 JST（香港 18:00）', '不得到場或在附近觀賞', 'event_cancelled/index.html', '無觀眾舉行', '加班未重新確認', '獨立室內活動', 'tokyo-joypolis.com/event/all-night2026/index.html', '¥5,500 露台套票已售罄', '專票 ¥4,000', '22:59', 'prtimes.com/main/html/rd/p/000000470.000050845.html', '主展望台六類個人專票已售罄', '一般入場 09:00', 'Tokyo Teleport 至大崎末班 01:54', '往新木場末班 12/31 23:59', '02:22 為反方向抵達終點', '台場至新橋末班 01:14', '新橋 00:30 開往有明而非豐洲', '活動取消不代表臨時班次必然取消', 'narita-airport.jp/en/news/congestion/', 'detail_00080.html']) assert.ok(section.includes(phrase), phrase);
+});
