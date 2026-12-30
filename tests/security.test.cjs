@@ -179,3 +179,13 @@ test('Sapporo planned weather reductions and New Year last trains are explicit i
   const city = data.slice(data.indexOf('id: "sapporo"'),data.indexOf('id: "naha"'));
   for (const text of ['約六成','無代行交通','21:49','23:30','22:31','22:53','23:21','未確認香港航班取消']) assert.ok(city.includes(text), text);
 });
+
+test('Takamatsu Jan 1 cancellations are operator-specific and restoration remains conditional', () => {
+  const html = read('index.html');
+  const notice = html.match(/<div class="fukuoka-advisory" aria-labelledby="takamatsu-advisory-title">[\s\S]*?<\/div>/)?.[0];
+  assert.ok(notice);
+  for (const text of ['1/1','06:00','14:00','08:15','11:20','01:00','07:15','15:15','11:35','14:40','16:30','19:20','17:45','22:40','復航仍視海況','不代表其他營運商','news-76214']) assert.ok(notice.includes(text), text);
+  const data = read('data.js');
+  const city = data.slice(data.indexOf('id: "takamatsu"'), data.indexOf('id: "komatsu"'));
+  assert.ok(city.includes('Jumbo Ferry')); assert.ok(city.includes('22:40')); assert.ok(city.includes('唔代表直島、豐島及其他船公司全停'));
+});
