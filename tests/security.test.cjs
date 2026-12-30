@@ -115,7 +115,7 @@ test('dated weather advisory is static, prominent and separates forecasts from o
 
 test('Fukuoka advisory is dated separately and distinguishes risk, schedules and closures', () => {
   const html = read('index.html');
-  const advisory = html.match(/<div class="fukuoka-advisory"[\s\S]*?<\/div>/)?.[0];
+  const advisory = html.match(/<div class="fukuoka-advisory" aria-labelledby="fukuoka-advisory-title">[\s\S]*?<\/div>/)?.[0];
   assert.ok(advisory);
   assert.ok(html.indexOf(advisory) < html.indexOf('<section class="hero">'));
   for (const phrase of ['datetime="2026-12-29"', '1/1–3', '平地亦可能積雪', '唔代表一定停運', '12/29–30', '1/2–3', '指定席', '≤100Wh', '部分航空公司', '戶外園區仍可進入', '資訊服務停用唔代表渡輪停航']) {
@@ -168,4 +168,14 @@ test('Tokyo countdown is separately sourced with weather decision, tickets and p
   assert.ok(html.includes('href="#tokyo-countdown"'));
   assert.equal((section.match(/<li>/g) || []).length, 5);
   for (const phrase of ['tokyo-nighttime-project.jp/tny/', 'tokyo-nighttime-project.jp/tbr/', '無即場票', '現場倒數已取消', '往竹芝／淺草特別遊船亦取消', '12/31 約 19:00 JST（香港 18:00）', '不得到場或在附近觀賞', 'event_cancelled/index.html', '無觀眾舉行', '加班未重新確認', '獨立室內活動', 'tokyo-joypolis.com/event/all-night2026/index.html', '¥5,500 露台套票已售罄', '專票 ¥4,000', '22:59', 'prtimes.com/main/html/rd/p/000000470.000050845.html', '主展望台六類個人專票已售罄', '一般入場 09:00', 'Tokyo Teleport 至大崎末班 01:54', '往新木場末班 12/31 23:59', '02:22 為反方向抵達終點', '台場至新橋末班 01:14', '新橋 00:30 開往有明而非豐洲', '活動取消不代表臨時班次必然取消', 'narita-airport.jp/en/news/congestion/', 'detail_00080.html']) assert.ok(section.includes(phrase), phrase);
+});
+
+test('Sapporo planned weather reductions and New Year last trains are explicit in static and city notices', () => {
+  const html = read('index.html');
+  const notice = html.match(/<div class="fukuoka-advisory" aria-labelledby="sapporo-advisory-title">[\s\S]*?<\/div>/)?.[0];
+  assert.ok(notice);
+  for (const text of ['12/30 17:00 JST','12/31–1/2','約六成','無代行交通','21:49','23:30','22:31','22:53','23:21','未確認香港航班取消','20261230_KO_snow.pdf']) assert.ok(notice.includes(text), text);
+  const data = read('data.js');
+  const city = data.slice(data.indexOf('id: "sapporo"'),data.indexOf('id: "naha"'));
+  for (const text of ['約六成','無代行交通','21:49','23:30','22:31','22:53','23:21','未確認香港航班取消']) assert.ok(city.includes(text), text);
 });
