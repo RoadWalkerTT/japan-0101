@@ -189,3 +189,12 @@ test('Takamatsu Jan 1 cancellations are operator-specific and restoration remain
   const city = data.slice(data.indexOf('id: "takamatsu"'), data.indexOf('id: "komatsu"'));
   assert.ok(city.includes('Jumbo Ferry')); assert.ok(city.includes('22:40')); assert.ok(city.includes('唔代表直島、豐島及其他船公司全停'));
 });
+
+test('Hiroshima warning separates a possible Jan 1 suspension from the planned timetable', () => {
+  const html=read('index.html');
+  const notice=html.match(/<div class="fukuoka-advisory" aria-labelledby="hiroshima-advisory-title">[\s\S]*?<\/div>/)?.[0];
+  assert.ok(notice);
+  for(const text of ['12/30 17:46 JST','可能導致停航或減班','回程未能按原定時間上船','尚未確認全日取消','1/2–3','06:25','先到先得','額滿可提前截止','往後日期按當日公告','jr-miyajimaferry.co.jp/']) assert.ok(notice.includes(text),text);
+  const city=read('data.js').split('id: "hiroshima"')[1].split('id: "takamatsu"')[0];
+  for(const text of ['原定除夕通宵','1/1 可能停航或減班','尚未確認全日取消','06:25','12/30 免費穿梭巴士']) assert.ok(city.includes(text),text);
+});
