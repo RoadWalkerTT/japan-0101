@@ -151,3 +151,12 @@ test('Osaka countdown is a separate static section with three sourced entries an
   assert.equal((countdown.match(/<li>/g) || []).length, 3);
   for (const text of ['12/31 15:00–1/1 00:15', '免費入場（部分活動收費）', '唔係已確認煙花活動', 'Party Pass', '5,000 發煙花', '17:00–19:00 閉園', '普通票由 02:00', 'Stage 33', '不可瞓覺', '23:30–1/1 約 00:30', '12/30 23:59 JST', '無當日票', '23:00 前於海遊館西碼頭', '香港 22:59', '大阪港站 2 號出口的士有限', 'JR 難波屬大和路線', '261030_00_press_omisoka_rinji.pdf', '餘票未核實', '大阪 Metro／New Tram', '約每 20–30 分鐘', '唔代表全網通宵', 'namba-hiroba.jp/news/1444/', 'news/2026/1207', 'cruise/cruise-637/', 'dia_etsunen_20261130.html', 'detail/geishun.html', '2026_2027_nenmatsunenshi_dia.php']) assert.ok(countdown.includes(text), text);
 });
+
+test('Okinawa countdown is separately sourced and distinguishes event and ferry status', () => {
+  const html = read('index.html');
+  const section = html.match(/<section id="okinawa-countdown"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  assert.ok(html.includes('href="#okinawa-countdown"'));
+  assert.equal((section.match(/<li>/g) || []).length, 7);
+  for (const phrase of ['estevent261125en/', 'notice/8595/', 'news/557/', 'southgatehotel.jp/topics/', '1716651', 'mabuni-festival/', 'chatan.hiltonjapan.co.jp/', '20 歲以下不可入場', '23:50 Hilton 雷射倒數', '並非午夜煙花', '20:00 預定真正煙花', '唔係全線通宵', '12/31–1/2 行祝日班次', '12/30 高速船第2班因海況欠航', '渡嘉敷村', '高速船時刻表四班均標示欠航', '頁首文字與表格有矛盾', '唔代表 12/31 已取消', '12/27–1/3 停車場預計繁忙', '餘票未核實']) assert.ok(section.includes(phrase), phrase);
+});
