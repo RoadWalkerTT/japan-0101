@@ -142,3 +142,12 @@ test('Fukuoka Dec30 update has scoped transport and last-minute ticket details',
   for (const text of ['18 歲以下不可入場', '會員 18:00、ticketbook 19:00', '餘票未核實', '小倉 01:25→博多 02:50、01:23→行橋 01:54', '非築上町海岸返程車', '今年不舉行', '48465/?lang=ja', 'tour/44153/', '20261120_Kitakyushu_Countdown_Live_Special_Train.pdf']) assert.ok(countdown.includes(text), text);
   for (const text of ['天開稲荷下駐車場', '唔係太宰府站上車', '首尾班及班距未核實', 'Mahoroba 1/1–3 仍停駛', '12/31 23:00–1/1 18:00', '1/2–3 09:00–18:00', '31272.pdf', 'soshiki/20/45170.html', '熊本–鹿兒島中央', '唔代表福岡市交通停駛', 'top_info/area1.html']) assert.ok(html.includes(text), text);
 });
+
+test('Osaka countdown is a separate static section with three sourced entries and transport caveats', () => {
+  const html = read('index.html');
+  const countdown = html.match(/<section id="osaka-countdown"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(countdown);
+  assert.ok(html.includes('href="#osaka-countdown"'));
+  assert.equal((countdown.match(/<li>/g) || []).length, 3);
+  for (const text of ['12/31 15:00–1/1 00:15', '免費入場（部分活動收費）', '唔係已確認煙花活動', 'Party Pass', '5,000 發煙花', '17:00–19:00 閉園', '普通票由 02:00', 'Stage 33', '不可瞓覺', '23:30–1/1 約 00:30', '12/30 23:59 JST', '無當日票', '23:00 前於海遊館西碼頭', '香港 22:59', '大阪港站 2 號出口的士有限', 'JR 難波屬大和路線', '261030_00_press_omisoka_rinji.pdf', '餘票未核實', '大阪 Metro／New Tram', '約每 20–30 分鐘', '唔代表全網通宵', 'namba-hiroba.jp/news/1444/', 'news/2026/1207', 'cruise/cruise-637/', 'dia_etsunen_20261130.html', 'detail/geishun.html', '2026_2027_nenmatsunenshi_dia.php']) assert.ok(countdown.includes(text), text);
+});
