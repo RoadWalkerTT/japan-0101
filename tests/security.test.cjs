@@ -126,12 +126,19 @@ test('Fukuoka advisory is dated separately and distinguishes risk, schedules and
   }
 });
 
-test('countdown is a dedicated static section with nine sourced entries and transport caveats', () => {
+test('countdown is a dedicated static section with ten sourced entries and transport caveats', () => {
   const html = read('index.html');
   const countdown = html.match(/<section id="countdown"[\s\S]*?<\/section>/)?.[0];
   assert.ok(countdown);
   assert.ok(html.includes('href="#countdown"'));
-  assert.equal((countdown.match(/<li>/g) || []).length, 9);
+  assert.equal((countdown.match(/<li>/g) || []).length, 10);
   for (const phrase of ['毋須預約', '先查名額', '餘票先查官方', '含稅及服務費', '唔係真煙花', '市外', '只限新年住宿套餐客人', '只限住客', '不會放煙花', '唔係通宵', '未核實深夜去程及返程']) assert.ok(countdown.includes(phrase), phrase);
   for (const path of ['lvfevent261204/', 'lvy5oatnc/', 'theater/detail/50', 'dining/bar-fizz', 'fukuokatower.co.jp/lightup/', 'feature/fukuoka_coutdown', 'site/kanko/25304.html', 'event/11291', 'event/newyear-2027/', 'nennmatsunenshi_event/', 'topics/detail.php?id=2392', 'train/newyear_train2/']) assert.ok(countdown.includes(path), path);
+});
+
+test('Fukuoka Dec30 update has scoped transport and last-minute ticket details', () => {
+  const html = read('index.html');
+  const countdown = html.match(/<section id="countdown"[\s\S]*?<\/section>/)?.[0];
+  for (const text of ['18 歲以下不可入場', '會員 18:00、ticketbook 19:00', '餘票未核實', '小倉 01:25→博多 02:50、01:23→行橋 01:54', '非築上町海岸返程車', '今年不舉行', '48465/?lang=ja', 'tour/44153/', '20261120_Kitakyushu_Countdown_Live_Special_Train.pdf']) assert.ok(countdown.includes(text), text);
+  for (const text of ['天開稲荷下駐車場', '唔係太宰府站上車', '首尾班及班距未核實', 'Mahoroba 1/1–3 仍停駛', '12/31 23:00–1/1 18:00', '1/2–3 09:00–18:00', '31272.pdf', 'soshiki/20/45170.html', '熊本–鹿兒島中央', '唔代表福岡市交通停駛', 'top_info/area1.html']) assert.ok(html.includes(text), text);
 });
