@@ -238,3 +238,10 @@ test('Fukuoka city ferries show planned holiday suspensions with departing port 
   const city=read('data.js').split('id: "fukuoka"')[1].split('id: "tokyo"')[0];
   for(const text of ['小呂島1/1停航','玄界島1/1–2','唔係天氣欠航']) assert.ok(city.includes(text),text);
 });
+
+test('Sapporo December 31 domestic airline disruption distinguishes ANA/JAL rules and international flights', () => {
+  const notice=read('index.html').match(/<div class="fukuoka-advisory" aria-labelledby="sapporo-advisory-title">[\s\S]*?<\/div>/)?.[0];
+  assert.ok(notice);
+  for(const text of ['ANA 12/30 17:40 JST','部分 12/31 新千歲國內線已取消','個別班號未核實','12/31 新千歲合資格國內線由首班至尾班','免手續費改期一次或退款','第三方購票','國際機票內的國內航段另有規定','此非 JAL 指定航班取消公告','未確認香港航班取消','cms/other/ja/info.html','airport/time/']) assert.ok(notice.includes(text),text);
+  assert.ok(read('data.js').includes('非 JAL 指定航班取消公告，未確認香港航班取消'));
+});
