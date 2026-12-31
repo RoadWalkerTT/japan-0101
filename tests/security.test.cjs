@@ -158,7 +158,7 @@ test('Okinawa countdown is separately sourced and distinguishes event and ferry 
   assert.ok(section);
   assert.ok(html.includes('href="#okinawa-countdown"'));
   assert.equal((section.match(/<li>/g) || []).length, 7);
-  for (const phrase of ['estevent261125en/', 'notice/8595/', 'news/557/', 'southgatehotel.jp/topics/', '1716651', 'mabuni-festival/', 'chatan.hiltonjapan.co.jp/', '20 歲以下不可入場', '23:50 Hilton 雷射倒數', '並非午夜煙花', '20:00 預定真正煙花', '唔係全線通宵', '12/31–1/2 行祝日班次', '12/30 高速船第2班因海況欠航', '渡嘉敷村', '高速船時刻表四班均標示欠航', '頁首文字與表格有矛盾', '唔代表 12/31 已取消', '12/27–1/3 停車場預計繁忙', '餘票未核實']) assert.ok(section.includes(phrase), phrase);
+  for (const phrase of ['estevent261125en/', 'notice/8595/', 'news/557/', 'southgatehotel.jp/topics/', '1716651', 'mabuni-festival/', 'chatan.hiltonjapan.co.jp/', '20 歲以下不可入場', '23:50 Hilton 雷射倒數', '並非午夜煙花', '20:00 預定真正煙花', '唔係全線通宵', '12/31–1/2 行祝日班次', '12/31 出行提示', 'Queen Zamami 高速船全日欠航', 'Marine Liner Tokashiki 四班全日欠航', '普通 Ferry Tokashiki 預定正常', '只限12/31', 'tokashiki-ferry.jp/Senpaku/portal', '12/27–1/3 停車場預計繁忙', '餘票未核實']) assert.ok(section.includes(phrase), phrase);
 });
 
 test('Tokyo countdown is separately sourced with weather decision, tickets and precise late trains', () => {

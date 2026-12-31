@@ -500,6 +500,7 @@ const CITIES = [
       "沖繩 Yui-Rail 12/31–1/3 加密假日班次；除夕跨年只有一班 1/1 00:00 由那霸機場往牧志，非全線通宵；1/1 星期五晚無深夜臨時車。1/1–3 首里山川一帶部分巴士改道，留意回程。",
       "首里城冬季收費區 08:30–18:00（末入17:30），免費區08:00–18:30。一般收費區不用預約，2026/11/23 重開的正殿內部任何日子均須指定時段（當日有名額才可補訂），非只限新春活動。1/1–2 朝拜御規式10:00，1/3 國王王妃出御10、11、12點。",
       "第一牧志公設市場 1/1–3 官方休市，國際通其他商戶各自安排。RYUBO 百貨 1/1 休、1/2 正門09:30初賣；浦添 PARCO CITY 1/1 09:00–21:00，AEON Rycom 專門店街 1/1 09:00–22:00，餐廳、個別店另計。",
+      "12/31 Queen Zamami 高速船全日欠航，Ferry Zamami 3 普通渡輪預定正常；Marine Liner Tokashiki 四班全日欠航（泊港09:00、16:00；渡嘉敷10:00、17:00），Ferry Tokashiki 普通渡輪預定正常（泊港10:00、渡嘉敷15:30）。僅12/31，日本時間；普通渡輪及往後班次按最新實況。",
       "1/1–3 座間味村 Mitsushima 座間味／阿嘉↔渡嘉敷阿波連按計劃停航；非座間味↔阿嘉或那霸所有船班停航。Marix Line 12/30 18:00 鹿兒島→那霸的 Queen Coral Plus 改經名瀨（有條件靠港），預定12/31 15:00 抵那霸，取消停靠德之島、沖永良部島、與論島、本部港；只限該航次，其他日期按當日公告。",
       "沖繩美麗海水族館年末年始預定08:30–18:30（末入17:30），但 1/4–9 因修繕暫停海豚劇場表演，海洋博公園 12/30 部分設施（包括熱帶 Dream Center）休館，水族館照開。冬季可到海邊散步，波之上沙灘官方遊泳時段只限4–10月，元旦勿當泳季。"
     ]
@@ -764,6 +765,8 @@ const SOURCES = [
   { name: "沖繩單軌跨年列車", url: "https://www.yui-rail.co.jp/announce/13007/" },
   { name: "首里城新春活動", url: "https://oki-park.jp/shurijo/events/detail/11583" },
   { name: "JR 東日本東北運行及元旦強風預警", url: "https://traininfo.jreast.co.jp/train_info/tohoku.aspx" },
+  { name: "座間味村即日船班公告", url: "https://www.vill.zamami.okinawa.jp/" },
+  { name: "渡嘉敷船舶即日運行表", url: "https://tokashiki-ferry.jp/Senpaku/portal" },
   { name: "座間味村 Mitsushima 阿波連航線年始停航", url: "https://www.vill.zamami.okinawa.jp/sempaku/mitsushima/" },
   { name: "Marix Line 12/30 鹿兒島往那霸改道公告", url: "https://marixline.com/service/downstream20261230/" },
   { name: "仙台機場香港冬季增班", url: "https://www.sendai-airport.co.jp/notice/20260826_hk_express.html" },
