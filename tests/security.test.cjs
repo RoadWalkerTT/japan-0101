@@ -245,3 +245,10 @@ test('Sapporo December 31 domestic airline disruption distinguishes ANA/JAL rule
   for(const text of ['ANA 12/30 17:40 JST','部分 12/31 新千歲國內線已取消','個別班號未核實','12/31 新千歲合資格國內線由首班至尾班','免手續費改期一次或退款','第三方購票','國際機票內的國內航段另有規定','此非 JAL 指定航班取消公告','未確認香港航班取消','cms/other/ja/info.html','airport/time/']) assert.ok(notice.includes(text),text);
   assert.ok(read('data.js').includes('非 JAL 指定航班取消公告，未確認香港航班取消'));
 });
+
+test('Sendai Hitachi confirmed cancellations remain distinct from route risk and misleading onward coach', () => {
+  const notice=read('index.html').match(/<div class="fukuoka-advisory" aria-labelledby="sendai-advisory-title">[\s\S]*?<\/div>/)?.[0];
+  assert.ok(notice);
+  for(const text of ['12/31 09:02 JST 確認停駛','Hitachi 13、22 號磐城–仙台段取消','無代行交通','其他上述路段仍只係預警','15:13抵磐城','12:55','16:20 標示停駛','另查東北新幹線運行及座位','非沿海各站替代服務','chyokyori.aspx','timetable-sendai_k/']) assert.ok(notice.includes(text),text);
+  assert.ok(read('data.js').includes('唔好依賴磐城轉巴士'));
+});
