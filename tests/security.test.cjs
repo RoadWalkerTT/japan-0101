@@ -252,3 +252,10 @@ test('Sendai Hitachi confirmed cancellations remain distinct from route risk and
   for(const text of ['12/31 09:02 JST 確認停駛','Hitachi 13、22 號磐城–仙台段取消','無代行交通','其他上述路段仍只係預警','15:13抵磐城','12:55','16:20 標示停駛','另查東北新幹線運行及座位','非沿海各站替代服務','chyokyori.aspx','timetable-sendai_k/']) assert.ok(notice.includes(text),text);
   assert.ok(read('data.js').includes('唔好依賴磐城轉巴士'));
 });
+
+test('Takamatsu confirmed ferry schedule does not imply same-day return', () => {
+  const notice=read('index.html').match(/<div class="fukuoka-advisory" aria-labelledby="takamatsu-advisory-title">[\s\S]*?<\/div>/)?.[0];
+  assert.ok(notice);
+  for(const text of ['16:30 高松東港出發→17:45 抵小豆島坂手港','17:45 坂手出發往神戶，唔係高松','坂手22:40→1/2 00:05','唔好依賴此航線作元旦即日遊','復航仍視海況','普通高松港前往土庄或池田','未保證開船','%68ome/takamatsu-shodoshima/','shikokuferry.com/','ryobi-shodoshima.jp/']) assert.ok(notice.includes(text),text);
+  assert.ok(read('data.js').includes('1/2 00:05才抵達'));
+});
