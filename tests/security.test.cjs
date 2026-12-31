@@ -259,3 +259,11 @@ test('Takamatsu confirmed ferry schedule does not imply same-day return', () => 
   for(const text of ['16:30 高松東港出發→17:45 抵小豆島坂手港','17:45 坂手出發往神戶，唔係高松','坂手22:40→1/2 00:05','唔好依賴此航線作元旦即日遊','復航仍視海況','普通高松港前往土庄或池田','未保證開船','%68ome/takamatsu-shodoshima/','shikokuferry.com/','ryobi-shodoshima.jp/']) assert.ok(notice.includes(text),text);
   assert.ok(read('data.js').includes('1/2 00:05才抵達'));
 });
+
+test('Takamatsu afternoon notices supersede older ordinary ferry schedules and keep railway risk conditional', () => {
+  const notice=read('index.html').match(/<div class="fukuoka-advisory" aria-labelledby="takamatsu-advisory-title">[\s\S]*?<\/div>/)?.[0];
+  assert.ok(notice);
+  for(const text of ['高松↔土庄高速艇全日取消','高松↔土庄、姬路↔福田上午取消','下午復航時間未公布','20:10→21:10','19:30 係倒數第二班','新岡山↔土庄兩方向首4班','高松08:12、10:14、12:40取消','15:35→16:25','宮浦07:00、09:07、11:30取消','17:00→18:00','19:45高速船取消','宇野06:10–12:15','宮浦06:00–12:45','宇野07:25–11:55','本村06:45–13:00','宇野13:30','宮浦13:55','不等同豐島航線取消','07:00–09:00兒島–宇多津／坂出','未確認特定列車取消','19171','post-4661/','post-4663/','post-4665/']) assert.ok(notice.includes(text),text);
+  const city=read('data.js').split('id: "takamatsu"')[1].split('id: "komatsu"')[0];
+  assert.doesNotMatch(city,/通常高松首08:12/); assert.ok(city.includes('1/2 00:05才抵達')); assert.ok(city.includes('15:35→16:25預定復航'));
+});
