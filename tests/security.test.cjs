@@ -300,3 +300,9 @@ test('Sapporo January 1 severe weather snapshot covers bus alternatives and venu
   assert.ok(notice);
   for(const text of ['1/1 午間覆核','11:10／11:05','11:10／11:10','11:30／12:30','10:15／10:48','10:49／11:53','非所有巴士已停','札幌10:55起、小樽11:40起','新千歲→小樽13:38取消','桑園、定山溪全日停運','巴士唔係保證後備選擇','強風纜車及吊椅暫停','雪樂園、咖啡店及商店','9號及直達線暫停','部分元旦新千歲國內線取消','延長至1/1','並非1/2或香港航班','support/stop/?ope=list','hokto.co.jp','tenguyama.ckk.chuo-bus.co.jp']) assert.ok(notice.includes(text),text);
 });
+
+test('Oita regional ferry advisory keeps ports, carriers and restart times distinct', () => {
+  const notice=read('index.html').match(/<div class="fukuoka-advisory" aria-labelledby="oita-advisory-title">[\s\S]*?<\/div>/)?.[0];
+  assert.ok(notice);
+  for(const text of ['宇和島運輸10:30 JST','八幡濱→別府06:20、10:15','別府→八幡濱06:25、09:45','預定13:00起復航','預定14:00起','臼杵05:50、09:40、11:45、15:35','預定17:40起','八幡濱02:40、08:50、12:40、14:40、18:30','預定20:40起','Orange Ferry 12:00 JST','101–105班（至14:30）','106班18:45起','201–205班（至17:35）','206班22:20起','佐賀關→三崎預定16:00','三崎→佐賀關預定16:30','未核實實際開船','非大阪–別府／神戶–大分 Sunflower','未確認1/2 狀況']) assert.ok(notice.includes(text),text);
+});
