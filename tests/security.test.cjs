@@ -288,3 +288,9 @@ test('Takamatsu January 1 status includes latest restart estimates and Ikeda can
   for(const text of ['1/1 午間最新覆核','高松15:10／土庄15:45','姬路15:10／福田15:30','二輪車乘船','新岡山↔土庄仍停航中','兩港均預定14:00復航','高松06:50、08:32、09:30、11:10、12:10','池田05:30、07:10、08:10、09:50、11:00','首7班各方向取消','14:10、14:48','13:00、13:40','未確認復航','news_5324/','非天氣欠航','09:52 JST公告當時瀨戶大橋正常運行','news_5320/','news_5322/']) assert.ok(notice.includes(text),text);
   assert.ok(read('data.js').includes('首7班各方向取消'));
 });
+
+test('Osaka January 1 confirms wind disruptions and qualified airport access warnings', () => {
+  const notice=read('index.html').match(/<div class="fukuoka-advisory" aria-labelledby="osaka-advisory-title">[\s\S]*?<\/div>/)?.[0];
+  assert.ok(notice);
+  for(const text of ['1/1 12:07 JST 覆核','北陸線近江鹽津–敦賀','湖西線京都–近江鹽津','延誤及部分停駛','敦賀12:20','近江鹽津12:06','日根野–關西機場','不代表確定完全正常','南海11:58 JST','無代行巴士','未報20分鐘以上延誤','部分原有路線停運','未確認香港航班取消','dsosc.jriss.jp','railinfo/04.html','kate.co.jp']) assert.ok(notice.includes(text),text);
+});
