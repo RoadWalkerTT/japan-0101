@@ -267,3 +267,10 @@ test('Takamatsu afternoon notices supersede older ordinary ferry schedules and k
   const city=read('data.js').split('id: "takamatsu"')[1].split('id: "komatsu"')[0];
   assert.doesNotMatch(city,/通常高松首08:12/); assert.ok(city.includes('1/2 00:05才抵達')); assert.ok(city.includes('15:35→16:25預定復航'));
 });
+
+test('Okinawa January 1 ferry cancellations supersede dated New Year Eve status', () => {
+  const notice=read('index.html').match(/<div class="fukuoka-advisory" aria-labelledby="okinawa-advisory-title">[\s\S]*?<\/div>/)?.[0];
+  assert.ok(notice);
+  for(const text of ['1/1 11:58 JST 覆核','Ferry Zamami 3 普通渡輪及 Queen Zamami 全日欠航','Marine Liner 四班及普通 Ferry Tokashiki 兩班全取消','伊江08:00、本部09:00','餘下7班往返均標示欠航','無即日回程船','未確認1/2 狀況','12/31 歷史記錄','www.iejima.org/']) assert.ok(notice.includes(text),text);
+  assert.ok(read('data.js').includes('1/1 11:58 JST覆核'));
+});
