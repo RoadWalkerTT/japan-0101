@@ -263,7 +263,7 @@ test('Takamatsu confirmed ferry schedule does not imply same-day return', () => 
 test('Takamatsu afternoon notices supersede older ordinary ferry schedules and keep railway risk conditional', () => {
   const notice=read('index.html').match(/<div class="fukuoka-advisory" aria-labelledby="takamatsu-advisory-title">[\s\S]*?<\/div>/)?.[0];
   assert.ok(notice);
-  for(const text of ['高松↔土庄高速艇全日取消','高松↔土庄、姬路↔福田上午取消','下午復航時間未公布','20:10→21:10','19:30 係倒數第二班','新岡山↔土庄兩方向首4班','高松08:12、10:14、12:40取消','15:35→16:25','宮浦07:00、09:07、11:30取消','17:00→18:00','19:45高速船取消','宇野06:10–12:15','宮浦06:00–12:45','宇野07:25–11:55','本村06:45–13:00','宇野13:30','宮浦13:55','不等同豐島航線取消','07:00–09:00兒島–宇多津／坂出','未確認特定列車取消','19171','post-4661/','post-4663/','post-4665/']) assert.ok(notice.includes(text),text);
+  for(const text of ['高松↔土庄高速艇全日取消','高松↔土庄、姬路↔福田上午取消','當時下午復航時間未公布','20:10→21:10','19:30 係倒數第二班','新岡山↔土庄兩方向首4班','高松08:12、10:14、12:40取消','15:35→16:25','宮浦07:00、09:07、11:30取消','17:00→18:00','19:45高速船取消','宇野06:10–12:15','宮浦06:00–12:45','宇野07:25–11:55','本村06:45–13:00','宇野13:30','宮浦13:55','不等同豐島航線取消','07:00–09:00兒島–宇多津／坂出','未確認特定列車取消','19171','post-4661/','post-4663/','post-4665/']) assert.ok(notice.includes(text),text);
   const city=read('data.js').split('id: "takamatsu"')[1].split('id: "komatsu"')[0];
   assert.doesNotMatch(city,/通常高松首08:12/); assert.ok(city.includes('1/2 00:05才抵達')); assert.ok(city.includes('15:35→16:25預定復航'));
 });
@@ -280,4 +280,11 @@ test('Hiroshima January 1 confirms extra boats cancelled but not all services', 
   assert.ok(notice);
   for(const text of ['1/1 最新公告','取消原定加班船，唔係全日停航','06:00–17:59','10、25、40、55分','汽車航送暫停，至18:10班','22:14','22:42','09:55','1500份','10:00加班取消','7b4aa84eb13e1a146b813b43f75afe5a.pdf']) assert.ok(notice.includes(text),text);
   assert.ok(read('data.js').includes('已確認取消原定加班船，並非全日停航'));
+});
+
+test('Takamatsu January 1 status includes latest restart estimates and Ikeda cancellations', () => {
+  const notice=read('index.html').match(/<div class="fukuoka-advisory" aria-labelledby="takamatsu-advisory-title">[\s\S]*?<\/div>/)?.[0];
+  assert.ok(notice);
+  for(const text of ['1/1 午間最新覆核','高松15:10／土庄15:45','姬路15:10／福田15:30','二輪車乘船','岡山↔土庄仍停航中','高松06:50、08:32、09:30、11:10、12:10','池田05:30、07:10、08:10、09:50、11:00','下一原定班高松14:10、池田13:00，未確認復航','非天氣欠航','09:52 JST公告當時瀨戶大橋正常運行','news_5320/','news_5322/']) assert.ok(notice.includes(text),text);
+  assert.ok(read('data.js').includes('下一原定高松14:10、池田13:00未確認復航'));
 });
