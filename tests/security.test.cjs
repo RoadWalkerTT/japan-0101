@@ -274,3 +274,10 @@ test('Okinawa January 1 ferry cancellations supersede dated New Year Eve status'
   for(const text of ['1/1 11:58 JST 覆核','Ferry Zamami 3 普通渡輪及 Queen Zamami 全日欠航','Marine Liner 四班及普通 Ferry Tokashiki 兩班全取消','伊江08:00、本部09:00','餘下7班往返均標示欠航','無即日回程船','未確認1/2 狀況','12/31 歷史記錄','www.iejima.org/']) assert.ok(notice.includes(text),text);
   assert.ok(read('data.js').includes('1/1 11:58 JST覆核'));
 });
+
+test('Hiroshima January 1 confirms extra boats cancelled but not all services', () => {
+  const notice=read('index.html').match(/<div class="fukuoka-advisory" aria-labelledby="hiroshima-advisory-title">[\s\S]*?<\/div>/)?.[0];
+  assert.ok(notice);
+  for(const text of ['1/1 最新公告','取消原定加班船，唔係全日停航','06:00–17:59','10、25、40、55分','汽車航送暫停，至18:10班','22:14','22:42','09:55','1500份','10:00加班取消','7b4aa84eb13e1a146b813b43f75afe5a.pdf']) assert.ok(notice.includes(text),text);
+  assert.ok(read('data.js').includes('已確認取消原定加班船，並非全日停航'));
+});
