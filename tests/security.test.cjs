@@ -294,3 +294,9 @@ test('Osaka January 1 confirms wind disruptions and qualified airport access war
   assert.ok(notice);
   for(const text of ['1/1 12:07 JST 覆核','北陸線近江鹽津–敦賀','湖西線京都–近江鹽津','延誤及部分停駛','敦賀12:20','近江鹽津12:06','日根野–關西機場','不代表確定完全正常','南海11:58 JST','無代行巴士','未報20分鐘以上延誤','部分原有路線停運','未確認香港航班取消','dsosc.jriss.jp','railinfo/04.html','kate.co.jp']) assert.ok(notice.includes(text),text);
 });
+
+test('Sapporo January 1 severe weather snapshot covers bus alternatives and venue closure', () => {
+  const notice=read('index.html').match(/<div class="fukuoka-advisory" aria-labelledby="sapporo-advisory-title">[\s\S]*?<\/div>/)?.[0];
+  assert.ok(notice);
+  for(const text of ['1/1 午間覆核','11:10／11:05','11:10／11:10','11:30／12:30','10:15／10:48','10:49／11:53','非所有巴士已停','札幌10:55起、小樽11:40起','新千歲→小樽13:38取消','桑園、定山溪全日停運','巴士唔係保證後備選擇','強風纜車及吊椅暫停','雪樂園、咖啡店及商店','9號及直達線暫停','部分元旦新千歲國內線取消','延長至1/1','並非1/2或香港航班','support/stop/?ope=list','hokto.co.jp','tenguyama.ckk.chuo-bus.co.jp']) assert.ok(notice.includes(text),text);
+});
